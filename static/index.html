@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b12" />
+  <title>MEMEX — The Digital Worktable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/swiss.css" />
+  <link rel="stylesheet" href="/static/workspace.css" />
+  <link rel="stylesheet" href="/static/quiet-observer.css" />
+</head>
+<body>
+  <main id="homeView" class="home-screen">
+    <header class="home-topline"><a class="home-logo" href="#home">MEMEX<span>.</span></a><span>LOCAL RESEARCH STUDIO <i></i> PRIVATE BY DESIGN</span></header>
+    <section class="home-hero">
+      <div class="home-copy">
+        <div class="eyebrow">A PRIVATE RESEARCH SPACE</div>
+        <h1>Somewhere between<br>logic and wonder<span>.</span></h1>
+        <p>Observing patterns. Questioning assumptions. Bringing distant ideas into conversation.</p>
+        <button id="enterWorkspace" class="enter-button">ENTER READING SPACE <span>↗</span></button>
+        <div class="home-index"><span>01 / OBSERVE</span><span>02 / QUESTION</span><span>03 / CONNECT</span></div>
+      </div>
+      <div class="home-stage" id="homeStage" aria-hidden="true">
+        <div class="stage-coordinate">FIG. 01 — A WORKING MEMORY</div>
+        <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
+        <div class="stage-sheet sheet-back"><span>FIELD NOTES / 02</span><b>Ideas become<br>visible together.</b><i>⌁ ─── ─ ───</i></div>
+        <div class="stage-sheet sheet-front"><span>READING DESK / 01</span><b>One passage<br>at a time.</b><div class="sheet-lines"><i></i><i></i><i></i><i></i></div><em>SELECT · MARK · LINK</em></div>
+        <div class="stage-stamp">M<span>.</span></div>
+        <div class="stage-caption">A quieter way to work through what you read.</div>
+      </div>
+    </section>
+    <footer class="home-footer"><span>MEMEX / WORKTABLE</span><span>YOUR SOURCES STAY ON THIS MACHINE</span><span>PROTOTYPE 0.2</span></footer>
+  </main>
+
+  <div id="appShell" class="workspace-shell hidden">
+    <aside class="tree-sidebar">
+      <div class="tree-brand"><a href="#home" id="brandHome">M<span>.</span></a><div><strong>MEMEX</strong><small>WORKSPACE</small></div><button id="collapseTree" class="tree-collapse" title="Collapse sidebar">‹</button></div>
+      <div class="tree-root"><span class="tree-chevron">▾</span><span>WORKTABLE</span><span class="tree-root-mark">LOCAL</span></div>
+      <nav class="tree-nav" aria-label="Workspace pages">
+        <div class="tree-group-label">PAGES</div>
+        <button class="tree-item active" data-page="library"><span class="tree-icon">▤</span><span>Library</span><kbd>01</kbd></button>
+        <button class="tree-item" data-page="reader"><span class="tree-icon">¶</span><span>Reading view</span><kbd>02</kbd></button>
+        <button class="tree-item" data-page="wall"><span class="tree-icon">▦</span><span>The wall</span><kbd>03</kbd><span id="wallCount" class="tree-count">0</span></button>
+        <button class="tree-item" data-page="notebook"><span class="tree-icon">≡</span><span>Notebook</span><kbd>04</kbd></button>
+        <button class="tree-item" data-page="progress"><span class="tree-icon">◷</span><span>Knowledge progress</span><kbd>05</kbd></button>
+        <div class="tree-group-label source-label"><span>▾</span> SOURCES <span id="sourceTreeCount">0</span></div>
+        <div id="sourceTree" class="source-tree"><div class="tree-empty">No books in this workspace</div></div>
+      </nav>
+      <div class="tree-bottom"><span class="local-indicator"><i></i> LOCAL ONLY</span><button id="homeFromWorkspace">← Home</button></div>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="workspace-topbar"><div class="breadcrumbs"><span>MEMEX</span><i>/</i><strong id="crumbPage">LIBRARY</strong></div><div class="topbar-actions"><span class="saved-state"><i></i> ALL CHANGES SAVED</span><button id="addBookTop" class="top-add">+ ADD SOURCE</button></div></header>
+
+      <section id="libraryPage" class="view-page active">
+        <div class="view-heading"><div><div class="eyebrow">YOUR READING ROOM</div><h1>Library<span>.</span></h1><p>Gather the material you want to think with.</p></div><div class="library-index"><strong id="statBooks">0<span> / 4</span></strong><small>SOURCES IN THIS ROOM</small><strong id="statWords">0</strong><small>WORDS INDEXED</small></div></div>
+        <div class="library-section-head"><span><b>01</b> YOUR SOURCES <small>UP TO FOUR BOOKS</small></span><button class="quiet-action" id="libraryAdd">+ IMPORT A SOURCE</button></div>
+        <div id="bookGrid" class="library-grid"></div>
+        <div class="library-lower"><div class="library-note"><span class="note-rule">—</span><p>Read across sources, not just through them.</p><small>THE WORKTABLE IS READY WHEN YOU ARE.</small></div><button class="continue-reading" id="continueReading"><span>CONTINUE READING</span><b id="continueTitle">Choose a source first</b><i>↗</i></button></div>
+      </section>
+
+      <section id="readerPage" class="view-page reader-page">
+        <div class="reader-page-head"><div><div class="eyebrow">READING DESK <span id="readerKind">/ NO SOURCE</span></div><h1 id="readerTitle">Choose a source<span>.</span></h1><div id="readerMeta" class="reader-meta">Select a book from the tree to begin.</div></div><div class="reader-actions"><a id="downloadEpub" class="quiet-action hidden" download>DOWNLOAD EPUB ↓</a><button id="markSelectionBtn" class="quiet-action" disabled>＋ PIN TO WALL</button><button id="learnSectionBtn" class="quiet-action" disabled>✓ MARK LEARNED</button></div></div>
+        <div class="reader-toolbar"><label>PAGE TONE<select id="readerTheme"><option value="dark">Quiet Observer</option><option value="nord">Nord</option><option value="paper">Paper</option><option value="cream">Cream</option></select></label><label>TYPEFACE<select id="readerFont"><option value="plex">Inter</option><option value="literaria">Space Grotesk</option><option value="atkinson">JetBrains Mono</option><option value="serif">Georgia</option></select></label><div class="type-size"><span>TYPE SIZE</span><button id="fontDown" aria-label="Decrease type size">−</button><button id="fontUp" aria-label="Increase type size">+</button></div><div class="annotation-tools" role="toolbar" aria-label="Annotate selected passage"><button id="highlightSelectionBtn" disabled>HIGHLIGHT</button><button id="underlineSelectionBtn" disabled>UNDERLINE</button><button id="linkSelectionBtn" disabled>CREATE LINK</button></div><button id="toggleFind" class="find-toggle" aria-expanded="false">⌕ <span>FIND ACROSS BOOKS</span></button></div>
+        <div id="readerLayout" class="reader-layout"><article class="reading-sheet"><div id="readerContent" class="reader-content"><div class="reader-empty"><div class="empty-glyph">¶</div><h3>A page, then a connection.</h3><p>Choose a source in the tree or import a book to start reading.</p><button class="primary-button" id="emptyAddBtn">Bring in a source ↗</button></div></div><footer class="reader-footer"><span id="readerFooterText">NO SOURCE SELECTED</span><span>SELECT A PASSAGE TO PIN IT TO THE WALL</span></footer></article>
+          <aside id="crossrefPanel" class="crossref-panel hidden"><div class="crossref-heading"><div><div class="eyebrow">CROSS-REFERENCE</div><h2>Find the echo.</h2></div><button id="closeFind" class="close-small" aria-label="Close cross-reference">×</button></div><p>Search exact words or find related ideas in your other sources.</p><div class="search-box"><input id="searchInput" type="text" placeholder="Term or concept…"><button id="searchGo" aria-label="Search">↵</button></div><div class="search-modes"><button class="mode-tab" data-mode="word">WORD FIND</button><button class="mode-tab active" data-mode="context">CONTEXT</button></div><div id="searchHint" class="search-hint">Find passages with related ideas.</div><div id="searchResults" class="search-results"><div class="results-placeholder">Your discoveries will appear here.</div></div><details class="ask-tools"><summary>ASK A QUESTION</summary><textarea id="questionInput" rows="3" placeholder="Ask something grounded in your sources…"></textarea><button id="askBtn" class="primary-button small">Ask MEMEX ↗</button><div id="answerBox" class="answer-box hidden"></div></details></aside>
+        </div>
+      </section>
+
+      <section id="wallPage" class="view-page wall-page"><div class="view-heading wall-heading"><div><div class="eyebrow">A SURFACE FOR THINKING</div><h1>The wall<span>.</span></h1><p>Notes, passages, and the lines between them.</p></div><div class="wall-actions"><span id="wallNoteSummary">0 NOTES · 0 LINKS</span><button id="addWallNote" class="primary-button">+ PIN A NOTE</button></div></div><div class="wall-legend"><span><i class="legend-dot yellow"></i> IDEA</span><span><i class="legend-dot pink"></i> QUESTION</span><span><i class="legend-dot blue"></i> PASSAGE</span><span class="wall-tip">DRAG TO ARRANGE · LINK NOTES TO TRACE A THREAD</span></div><div id="wallViewport" class="wall-viewport"><div id="wallCanvas" class="wall-canvas"><svg id="wallEdges" class="wall-edges" aria-hidden="true"></svg><div id="wallNotes" class="wall-notes"></div><div id="wallEmpty" class="wall-empty"><span>01</span><h2>Leave the first thought.</h2><p>Pin an idea or send a selected passage here from the reading desk.</p><button id="firstWallNote" class="quiet-action">+ CREATE A NOTE</button></div></div></div></section>
+
+      <section id="notebookPage" class="view-page notebook-page"><div class="view-heading"><div><div class="eyebrow">YOUR LONG MEMORY</div><h1>Notebook<span>.</span></h1><p>Keep finished thoughts and export them as Markdown.</p></div><a href="/api/notebook/export.md" class="quiet-action export-link">EXPORT .MD ↓</a></div><div class="notebook-layout"><section class="note-editor"><div class="section-marker">NEW NOTE / 01</div><input id="noteTitle" placeholder="Give this thought a title"><textarea id="noteBody" rows="9" placeholder="Write a finding, explanation, or investigation result…"></textarea><div class="note-actions"><span id="noteStatus">Stored locally in this workspace</span><button id="saveNoteBtn" class="primary-button">SAVE TO NOTEBOOK ↗</button></div></section><section class="saved-notes"><div class="library-section-head"><span><b id="noteCount">0</b> SAVED NOTES</span></div><div id="recentNotes" class="recent-notes"></div></section></div></section>
+
+      <section id="progressPage" class="view-page progress-page"><div class="view-heading"><div><div class="eyebrow">A RECORD OF ATTENTION</div><h1>Knowledge progress<span>.</span></h1><p>Mark sections as learned from the reading desk.</p></div></div><div class="progress-overview"><div><strong id="learnedCount">0</strong><span>SECTIONS LEARNED</span></div><div class="progress-track"><i id="progressFill"></i></div><small id="progressLabel">Add a book to start a learning trail.</small></div><div id="sectionList" class="section-list"><div class="tree-empty">Add a source to see its sections.</div></div></section>
+
+      <footer class="workspace-footer"><span>MEMEX / LOCAL READING SYSTEM</span><span id="footerSourceCount">0 SOURCES</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="linkModal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle"><div class="modal-top"><div><div class="panel-kicker">PASSAGE LINK</div><h2 id="linkModalTitle">Connect this text.</h2></div><button class="close-button" id="closeLinkModal" aria-label="Close link dialog">×</button></div><p class="modal-copy">The selected passage will open this address when clicked.</p><label class="link-url-label" for="annotationLinkInput">WEB OR MAIL ADDRESS</label><input id="annotationLinkInput" type="url" placeholder="https://example.com" autocomplete="url"><div class="link-dialog-actions"><button id="cancelLinkModal" class="quiet-action">CANCEL</button><button id="savePassageLink" class="primary-button">CREATE LINK ↗</button></div></div></div>
+
+  <div class="modal-backdrop hidden" id="addModal"><div class="modal-card"><div class="modal-top"><div><div class="panel-kicker">ADD TO YOUR LIBRARY</div><h2>Bring a source in.</h2></div><button class="close-button" id="closeModal">×</button></div><p class="modal-copy">Add a readable webpage or text-based PDF. Four sources can be open at a time.</p><div class="add-tabs"><button class="add-tab active" data-add="url">↗ WEB URL</button><button class="add-tab" data-add="pdf">↑ PDF DOCUMENT</button></div><div id="urlPane" class="add-pane"><label for="urlInput">WEB ADDRESS</label><input id="urlInput" type="url" placeholder="https://example.com/article"><small>Public articles and readable text pages.</small><button class="primary-button full" id="addUrlBtn">Extract and add to library ↗</button></div><div id="pdfPane" class="add-pane hidden"><label class="upload-zone" for="pdfInput"><span class="upload-icon">↑</span><strong>Choose a PDF</strong><small>Text-based PDFs · up to 30 MB</small><input id="pdfInput" type="file" accept="application/pdf,.pdf"></label><div id="pdfFileName" class="file-name">No file selected</div><button class="primary-button full" id="addPdfBtn" disabled>Read PDF and add ↗</button></div><div id="addStatus" class="status-message hidden"></div></div></div>
+  <div class="modal-backdrop hidden" id="helpModal"><div class="modal-card help-card"><div class="modal-top"><div><div class="panel-kicker">MEMEX / PROTOTYPE 0.2</div><h2>A local reading room.</h2></div><button class="close-button" id="closeHelp">×</button></div><p>Sources, notes, annotations, and wall links live in your local workspace. AI tools only run when you explicitly submit a question.</p></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/workspace.js"></script>
+</body>
+</html>
